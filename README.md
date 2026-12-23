@@ -1,54 +1,21 @@
-# PromptCad
+# PromptCAD độc lập trên desktop
 
-![Animation](GitAssets/Animation.gif)
+[PromptCad hiện tại](https://github.com/dinhnguyen888/PromptCAD/blob/d5ac7b779a3de7e20cff0b5a18b1f15be388398f/README.md) dùng plugin AutoCAD, API và trang quản trị. Bộ tài liệu này đề xuất một ứng dụng desktop có thể tự mở và vẽ DWG khi máy không cài AutoCAD. Nhánh này chỉ chứa tài liệu. Mã nguồn hiện có nằm trên nhánh `master`. Chưa có trình CAD độc lập để cài đặt.
 
-## Overview
+## Đọc theo công việc
 
-PromptCad is a custom AutoCAD plugin powered by large language models (LLMs) to automate manual CAD drawing tasks through natural language prompts. The system includes a backend API, an admin panel for management, and a plugin that connects directly with AutoCAD.
+| Câu hỏi | Tài liệu |
+|---|---|
+| Phần nào có thể đưa vào sản phẩm đóng mã nguồn? | [Giấy phép và quy trình phát hành](licensing.md) |
+| Một thư viện xuất hiện do đâu? | [Bảng 287 dependency](dependency-matrix.md) |
+| Nên chọn thư viện nào cho từng chức năng? | [Thư viện và định dạng](libraries.md) |
+| Ai giữ dữ liệu và xử lý lệnh? | [Kiến trúc ứng dụng](architecture.md) |
+| Làm sao tránh tải lại bản vẽ khi pan và zoom? | [RAM, CPU và GPU](rendering.md) |
+| Đã đo được gì trên máy tham chiếu? | [Phép đo và chỉ tiêu](performance.md) · [30 kết quả gốc](benchmark-data.md) |
+| Bắt đầu lập trình từ đâu? | [Lộ trình và điều kiện nghiệm thu](roadmap.md) |
 
-## Features
+## Quyết định cần kiểm chứng đầu tiên
 
--   Automate CAD drawing tasks in AutoCAD using prompt-based commands.
--   Backend API for managing prompt workflows, user authentication, and configuration.
--   AdminPanel for managing users, API keys, and monitoring usage.
--   AutoCAD plugin for seamless integration and real-time interaction.
--   Secure storage of sensitive data and API keys.
--   MongoDB integration for persistent storage of prompts, users, and settings.
+Dựng trình xem Rust đọc DWG bằng acadrust, giữ một mô hình bản vẽ và hiển thị bằng wgpu. Dùng đúng một tệp thử cho hai hướng render, một hướng dùng renderer có sẵn của acadrust và một hướng chỉ cập nhật vùng thay đổi. So sánh thời gian đến khung hình đầu, độ mượt khi phóng to và bộ nhớ đỉnh trước khi quyết định viết renderer riêng.
 
-### Backend API
-
-1. **Install Python**  
-   Ensure Python 3.8 or higher is installed.
-
-2. **Install dependencies**  
-   Navigate to the `PromptCad.API` directory and run:
-
-    ```
-    pip install -r requirements.txt
-    ```
-
-3. **Set up environment variables**  
-   Create a `.env` file in the `PromptCad.API` directory with the following content:
-
-    ```
-    MONGODB_URI=mongodb://localhost:27017
-    MONGODB_DB=promptcad_db
-    JWT_SECRET=your-secret-key
-    JWT_ALGORITHM=HS256
-    GEMINI_API_KEY=your-gemini-api-key
-    ADMIN_EMAIL=admin@example.com
-    ADMIN_PASSWORD=admin123
-    ```
-
-4. **Run the backend server**  
-   Activate the virtual environment and start the server:
-    ```
-    .\env\Scripts\Activate.ps1
-    uvicorn main:app --reload
-    ```
-
-### AdminPanel and Plugin
-
-1. Open Visual Studio and load the `PromptCad.sln` solution.
-2. Configure the `globalAPI.cs` files in both `PromptCad.AdminPanel` and `PromptCad.Plugin` projects with the appropriate API URL.
-3. Run the solution to start the AdminPanel and Plugin.
+Kết quả có sẵn gồm phân tích tĩnh dependency và phép đo đọc DWG bằng CPU. Chưa đo GPU, tốc độ chỉnh sửa hay mức tương thích với bản vẽ sản xuất.
