@@ -1,0 +1,14 @@
+[package]
+name = "promptcad"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+acadrust = { git = "https://github.com/hakanaktt/acadrust", rev = "fda4db097d97e2bd9b8594abe3c977e14f0ff148", features = ["gpu"] }
+wgpu = "30"
+pollster = "0.4"
+winit = "0.30"
+
+[profile.dev]
+debug = 0
